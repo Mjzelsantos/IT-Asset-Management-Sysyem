@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KML IT Assets preview</title>
+<meta name="claude:search" content="Preview of an IT asset register with sample data. View counts, filter, add and edit devices. Maroon and gold theme.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#5a1418;--g:#d9a62e;--ink:#1c1b1a;--mu:#6b6764;--line:#e4e2df;--bad:#b3261e;--warn:#a86a00;--ok:#2e6b48}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f7f7f6;color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;background:var(--m);color:#fff}header strong{display:block;font-size:16px}
+main{max-width:1240px;margin:16px auto;padding:0 16px}
+button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);padding:7px 11px}button{cursor:pointer;font-weight:500}button:hover{background:#f1f0ee}:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.gold,.main{background:var(--m);border-color:var(--m);color:#fff}.gold:hover,.main:hover{background:#3f0d10}.del,.warn{color:var(--bad)}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.top input{flex:1;min-width:200px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card{text-align:left;border:0;border-radius:0;padding:12px 16px;color:var(--mu)}.card b{display:block;font-size:28px;font-weight:600;color:var(--ink)}.card.red b{color:var(--bad)}.card.amber b{color:var(--warn)}
+[aria-pressed=true]{background:#f8efd9;box-shadow:inset 0 -2px var(--g)}
+.say{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--mu);min-height:34px}.say span{flex:1}.say b{color:var(--ink)}
+.duo,.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:12px;overflow-x:auto}.box h3{margin:0 0 10px;font-size:14px;font-weight:600}
+.queue button{display:grid;grid-template-columns:96px 1fr auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0}.queue small{color:var(--mu)}
+.stack{display:flex;gap:2px;height:12px;margin-bottom:10px}
+.key button{display:flex;gap:8px;align-items:center;width:100%;border:0;text-align:left}.key b{margin-left:auto}.dot{width:10px;height:10px;border-radius:2px}
+.bar{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;width:100%;border:0;text-align:left;padding:4px}.bar>span:nth-child(2){background:#efeeec}.bar i{display:block;height:8px;min-width:3px;background:var(--m)}.bar>span:last-child{text-align:right;color:var(--mu)}
+.cols{display:flex;gap:6px;align-items:flex-end;min-width:480px}.cols button{flex:1;border:0;padding:2px}.cols i{display:block;background:#c9c5c1;min-height:2px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:500}td small{display:block;color:var(--mu)}
+.heat td{text-align:center;padding:3px}.heat button{width:100%;border:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;white-space:nowrap}
+dialog{border:1px solid var(--line);border-radius:8px;padding:22px;width:min(640px,calc(100% - 24px))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}label{font-weight:500}label>*{display:block;width:100%}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#login{max-width:360px;margin:60px auto;background:#fff;padding:26px;display:grid;gap:12px;border:1px solid var(--line)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.queue button{grid-template-columns:1fr}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,header button,.say button,td button{display:none!important}.box{break-inside:avoid}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles button{min-width:120px;text-align:left}.tiles b{display:block;font-size:24px;font-weight:600}
+.tiles [aria-pressed=true]{border-color:var(--m);background:var(--m);color:#fff;box-shadow:none}.box h4{margin:14px 0 8px;font-size:14px}
+body{background:#f4f2ef}header{padding:18px max(24px,calc((100% - 1208px)/2));border-bottom:4px solid var(--g);background:linear-gradient(110deg,#3d0b0f,#6d1c22)}header strong{font-size:21px}
+.box,.cards,.sites button,.types button{border-radius:12px;box-shadow:0 1px 2px #2a10100d,0 6px 18px #2a10100a}button,input{border-radius:8px}h2{font-size:17px;margin:22px 0 10px}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.site{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;text-align:left;padding:18px 20px}.site .name{grid-column:1/-1;font-size:16px;font-weight:600}.site b{font-size:46px;line-height:1.1}.site .mix,.site .flag{grid-column:1/-1}
+.mix{display:flex;gap:2px;height:8px;border-radius:9px;overflow:hidden;margin:10px 0;background:#eee}.flag{justify-self:start;padding:2px 10px;border-radius:99px;font-size:12px}.flag.bad{background:#fdecea;color:var(--bad)}.flag.good{background:#e5f3ea;color:var(--ok)}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:14px}.type{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px}.type svg{width:28px;height:28px;fill:none;stroke:var(--m);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.type b{font-size:24px}.type.zero{opacity:.5}
+.sites [aria-pressed=true],.types [aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff;box-shadow:inset 0 -4px var(--g),0 8px 20px #5a141833;opacity:1}.types [aria-pressed=true] svg{stroke:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:8px}.stats div{background:#f6f4f1;border-radius:8px;padding:10px 12px}.stats b{display:block;font-size:26px}.stats .bad{background:#fdecea;color:var(--bad)}.stats .warn{background:#fff3d6;color:var(--warn)}
+.meter{display:grid;grid-template-columns:120px 1fr 24px;gap:8px;align-items:center;margin:6px 0}.meter>span:nth-child(2){background:#eeebe7;border-radius:9px;overflow:hidden}.meter i{display:block;height:8px;background:var(--m)}.tag{font-weight:600}
+.sites [aria-pressed=true] .mix{background:#fff;padding:2px;height:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;position:sticky;top:0;background:#f4f2ef;z-index:5}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:12px 18px;color:var(--mu);font-size:15px}.tabs [aria-current=true]{border-bottom-color:var(--m);color:var(--m);font-weight:600}
+.pane[data-off]{display:none}tbody tr:hover{background:#faf7f2}
+@media print{.tabs{display:none}.pane[data-off]{display:block}}
+.legend{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-bottom:10px;font-size:13px}.legend>span{display:flex;align-items:center;gap:6px}.legend i{width:9px;height:9px;border-radius:2px}.legend strong{margin-left:auto}
+.chip,.chip[aria-pressed=true]{border-radius:99px;background:#f8efd9;box-shadow:none;border-color:var(--g);color:var(--ink);padding:4px 12px}
+.sites [aria-pressed=true] .legend i{box-shadow:0 0 0 1px #fff}
+.matrix th,.matrix td{text-align:center;padding:4px 8px}.matrix th:first-child{text-align:left}.matrix button{width:100%;border:0;font-size:18px;font-weight:600;background:#f6f4f1}.matrix thead button{font-size:14px;background:none}.matrix [aria-pressed=true]{background:var(--m);color:#fff;box-shadow:none}
+.matrix .nil{color:#b5b0ab}.matrix .sum{background:#fbf6e8;font-weight:600;font-size:18px}.tn{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink)}.tn svg{width:20px;height:20px;fill:none;stroke:var(--m);stroke-width:1.6}
+.matrix button{position:relative}.matrix em,.hint em{font-style:normal;font-size:12px;font-weight:600;color:var(--bad);background:#fdecea;border-radius:99px;padding:1px 7px}.matrix em{margin-left:8px;vertical-align:2px}.hint{margin:-4px 0 8px;color:var(--mu);font-size:13px}
+.queue button.dl{display:inline-block;width:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+@media(max-width:600px){.matrix th,.matrix td{padding:4px 2px}.matrix .tn svg{display:none}.matrix em{display:block;margin:0;padding:0}.dl{display:none}}
+.found th{background:#f6f4f1;font-size:13px}.found td{padding:10px;vertical-align:middle;white-space:nowrap}.found .none{color:var(--mu);font-style:italic}
+.found .s0,.found .good{background:#e5f3ea;color:var(--ok)}.found .s1{background:#f3e3e4;color:var(--m)}.found .s2,.found .warn{background:#fff0c2;color:#7a4d00}.found .s3,.found .off{background:#eceaea;color:var(--mu)}.found .bad{background:#fdecea;color:var(--bad)}
+.queue .found button{display:inline-block;width:auto;border:1px solid var(--line);border-radius:8px;padding:5px 14px}.found td:last-child{text-align:right}
+.matrix button.tn{display:flex;width:100%;background:none;font-size:14px;font-weight:500;text-align:left}.matrix button.tn:hover{background:#f6f4f1}
+.matrix tr.on{background:#fbf1d9;box-shadow:inset 4px 0 var(--g)}.matrix button.tn[aria-pressed=true]{background:var(--m);color:#fff}.tn[aria-pressed=true] svg{stroke:var(--g)}
+.total{display:flex;gap:16px;align-items:center;background:var(--m);color:#fff;border-radius:10px;padding:10px 18px;margin-bottom:10px}.total b{font-size:40px;line-height:1.1}.total strong{display:block;font-size:16px}
+.total{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:10px;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--m);padding:14px}
+.total .head{display:flex;align-items:center;gap:14px}.head svg{width:36px;height:36px;padding:7px;box-sizing:content-box;border-radius:10px;background:var(--m);fill:none;stroke:var(--g);stroke-width:1.6}.total .head b{font-size:48px}.head span{color:var(--mu)}.head strong{color:var(--ink);font-size:18px}
+.total button{text-align:left;padding:8px 14px;background:#f8f6f3}.total button b{display:block;font-size:28px}.total button:disabled{opacity:.45;cursor:default}.total button[aria-pressed=true]{background:#fbf1d9;border-color:var(--g)}
+.total i{display:block;height:6px;border-radius:9px;background:#e8e4df;overflow:hidden}.total u{display:block;height:100%;background:var(--m)}.total p{grid-column:1/-1;margin:0}.total .pill{background:#f1eeea}
+@media(max-width:600px){.total{grid-template-columns:repeat(3,1fr)}.total .head{grid-column:1/-1}}
+.matrix .plain{display:block;font-size:18px;font-weight:600;padding:6px 0}
+#login{max-width:820px;margin:7vh auto;width:calc(100% - 32px);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 50px #2a101022}
+.brand{background:linear-gradient(150deg,#3d0b0f,#6d1c22);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center;border-right:5px solid var(--g)}.brand span{align-self:flex-start;background:var(--g);color:#3d0b0f;font-weight:600;font-size:20px;border-radius:10px;padding:8px 14px}.brand h2{font-size:28px;line-height:1.2;margin:22px 0 6px}.brand p{margin:0;opacity:.8}
+.fields{padding:40px;display:grid;gap:14px}.fields h3{margin:0;font-size:22px}.fields input{margin-top:4px;padding:11px}.fields .main{padding:11px}.fields small{color:var(--mu)}
+.fields .show{display:flex;gap:8px;align-items:center;font-weight:400}.fields .show input{display:inline;width:auto;margin:0}
+@media(max-width:650px){#login{grid-template-columns:1fr}.brand{padding:24px;border-right:0;border-bottom:5px solid var(--g)}.fields{padding:24px}}
+body:has(#login:not([hidden])) header{display:none}
+.found th,#list th{cursor:pointer;user-select:none}th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+.found tbody tr,#list tr:has(td){cursor:pointer}.found tbody tr:hover,#list tr:has(td):hover{background:#fbf1d9}
+.user{display:flex;gap:14px;align-items:center}.due-bad{background:#fdecea;color:var(--bad)}.due-warn{background:#fff0c2;color:#7a4d00}.queue .tag{font-weight:600;white-space:nowrap}.queue button{grid-template-columns:110px 1fr auto}
+</style>
+</head>
+<body>
+<header>
+  <div><strong>IT Asset Management</strong><small>KML Technology Services</small></div>
+  <div class="user"><small id="me"></small><button id="out" hidden>Sign out</button></div>
+</header>
+
+<form id="login" hidden>
+  <div class="brand"><span>KML</span><h2>IT Asset Management</h2><p>KML Technology Services</p></div>
+  <div class="fields">
+    <h3>Sign in</h3>
+    <label>Work email<input name="email" type="email" value="it1@kwikmoni.com.pg" autocomplete="username" required></label>
+    <label>Password<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+    <label class="show"><input type="checkbox" onchange="pw.type=this.checked?'text':'password'"> Show password</label>
+    <button class="main">Sign in</button>
+    <div id="loginMsg" class="warn" role="alert"></div>
+    <small>Preview: any password works for this email.</small>
+  </div>
+</form>
+
+<main id="app" hidden><p><b>Preview with sample data.</b> Changes disappear when you reload.</p>
+<div class="top"><input id="q" type="search" placeholder="Search a name, tag or serial (press /)" aria-label="Search"><button id="add" class="gold">Add asset</button><button id="print">Print report</button> <button id="csv" style="display:none">Export list</button></div>
+<span id="who" hidden></span><p id="msg" role="status"></p><div id="dash"></div>
+</main>
+
+<dialog id="dlg">
+  <h2 id="dlgTitle" style="margin-top:0"></h2>
+  <form id="form">
+    <div class="grid" id="fields"></div>
+    <p id="formMsg" class="warn" role="status"></p>
+    <div class="row">
+      <button type="button" class="del" id="del">Delete asset</button>
+      <button type="button" id="close">Close</button>
+      <button class="main" id="save">Save asset</button>
+    </div>
+  </form>
+  <div id="extra"></div>
+</dialog>
+
+<script>
+const mk=(i,tag,type,brand,model,status,who,loc,dep,w)=>({id:i,asset_tag:tag,type,brand,model,serial_number:"SAMPLE-"+i,status,assigned_to:who,assigned_email:who?"user"+i+"@example.com":null,location:loc,department:dep,warranty_end:w});
+const DB={staff_roles:[{role:"admin"}],support_tickets:[],it_asset_history:[],it_assets:[
+mk(1,"KML-LT-001","Laptop","Dell","Latitude 5440","In Use","Sample User A","Level 1","Finance","2027-11-30"),
+mk(2,"KML-DT-002","Desktop","HP","ProDesk 400","In Use","Sample User B","Level 2","Sales","2027-01-15"),
+mk(3,"KML-PR-003","Printer","Canon","imageRUNNER","In Repair",null,"Lae","Ops","2026-08-01"),
+mk(4,"KML-MN-004","Monitor","Dell","P2422H","In Stock",null,"Level 3","HR","2028-03-10"),
+mk(5,"KML-NW-005","Network","Ubiquiti","UniFi Switch","In Use",null,"Kokopo","Ops","2027-06-20"),
+mk(6,"KML-LT-006","Laptop","Lenovo","ThinkPad E14","Retired",null,"Level 1","Collections","2024-05-05"),
+mk(7,"KML-LT-007","Laptop","HP","ProBook 450","In Use","Sample User C","Level 2","Finance","2028-02-01"),
+mk(8,"KML-PH-008","Phone","Yealink","T31P","In Use","Sample User D","Level 1","Frontdesk","2027-09-09"),
+mk(9,"KML-UP-009","UPS","APC","BX1100","In Stock",null,"Level 3","Ops","2027-04-04"),
+mk(10,"KML-SW-010","Software licence","Microsoft","365 Business","In Use",null,"Level 1","Finance","2027-03-31"),
+mk(11,"KML-SW-011","Software licence","Sample","Antivirus","In Use",null,"Level 1","Ops","2027-01-20"),
+mk(12,"KML-SW-012","Software licence","Sample","Design tool","In Use",null,"Level 2","Sales","2026-11-30"),
+mk(13,"KML-DT-013","Desktop","HP","ProDesk 400","In Use","Sample User E","Lae","Sales","2027-05-05"),
+mk(14,"KML-DT-014","Desktop","Dell","OptiPlex","In Use","Sample User F","Lae","Collections","2027-08-08")]};
+[25,40,3].forEach((n,i)=>DB.it_assets[9+i].seats=n);
+const supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:window.signedIn?{user:{id:1,email:"it1@kwikmoni.com.pg"}}:null}}),signInWithPassword:async c=>c.email.trim().toLowerCase()==="it1@kwikmoni.com.pg"&&c.password?(window.signedIn=true,{error:null}):{error:{message:"Email or password is not correct."}},signOut:async()=>{window.signedIn=false}},
+from(t){let op,val,id,one,from=0;const q={then(ok,no){let d=DB[t]||[];
+if(op==="insert")d.push({...val,id:Date.now()});
+if(op==="update")Object.assign(d.find(x=>x.id===id),val);
+if(op==="delete")DB[t]=d.filter(x=>x.id!==id);
+return Promise.resolve({data:one?null:(DB[t]||[]).slice(from),error:null}).then(ok,no)}};
+for(const m of ["select","order","limit","ilike"])q[m]=()=>q;
+q.eq=(k,v)=>(k==="id"&&(id=v),q);q.range=a=>(from=a,q);q.maybeSingle=()=>(one=true,q);
+q.insert=v=>(op="insert",val=v,q);q.update=v=>(op="update",val=v,q);q.delete=()=>(op="delete",q);return q}})};
+DB.it_assets.forEach((a,i)=>Object.assign(a,{purchase_date:["2025-02-10","2024-01-15","2022-08-01","2026-03-10","2024-06-20","2021-05-05"][i%6],condition:["Good","Good","Poor","Good","Fair","Poor"][i%6],supplier:"Sample supplier",specs:""}));
+</script>
+<script>
+const sb = supabase.createClient("https://lbvzqjqcxbahazrqbviy.supabase.co", "sb_publishable_6gz0nQ5e9q-kd2oGQMdGMw_jfVwXOFq");
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const STATUS = ["In Stock", "In Use", "In Repair", "Retired"];
+let lists = {
+  condition: ["Good","Fair","Poor"],
+  type: ["Laptop","Desktop","Monitor","Printer","Network","Phone","CCTV","UPS","Software licence","Other"],
+  department: ["Frontdesk","Sales","Ops","Collections","Finance","HR","ARC","Other"],
+  location: ["Level 1","Level 2","Level 3","Remote","Bldg. 2","Lae","Kokopo"]
+};
+let assets = [], editing = null, isAdmin = false, user = null, quick = "All";
+
+const FIELDS = [["asset_tag","Asset tag"],["type","Type"],["brand","Brand"],["model","Model"],["serial_number","Serial number"],["specs","Specs (CPU, RAM, disk)"],["condition","Condition"],["supplier","Supplier"],["status","Status"],["assigned_to","Assigned to (name)"],["assigned_email","Assigned email","email"],["department","Department"],["location","Location"],["purchase_date","Purchase date","date"],["warranty_end","Licence expiry (software only)","date"],["seats","Licence seats","number"],["notes","Notes"]];
+
+const days = d => d ? Math.ceil((new Date(d + "T00:00") - Date.now()) / 864e5) : null;
+const isLic = a => a.type === "Software licence";
+const expiring = a => a.status !== "Retired" && a.warranty_end && days(a.warranty_end) <= 60;
+const options = (arr, sel, first) => (first ? `<option value="">${first}</option>` : "") + arr.map(v => `<option ${v === sel ? "selected" : ""}>${esc(v)}</option>`).join("");
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return $("#login").hidden = false;
+  user = session.user;
+  const { data, error } = await sb.from("staff_roles").select("role").eq("user_id", user.id);
+  const roles = (data || []).map(r => r.role);
+  isAdmin = roles.includes("admin");
+  if (error || !(isAdmin || roles.includes("it"))) {
+    $("#loginMsg").textContent = error ? "Could not check your access. Reload and try again." : "This account is not authorised for IT assets.";
+    if (!error) await sb.auth.signOut();
+    return;
+  }
+  $("#login").hidden = true; $("#app").hidden = $("#out").hidden = false;
+  $("#who").textContent = user.email;
+  $("#me").textContent = `${user.email} (${isAdmin ? "Admin" : "IT"})`;
+  const { data: s } = await sb.from("portal_settings").select("departments,locations").eq("id", 1).maybeSingle();
+  if (s?.departments?.length) lists.department = s.departments;
+  if (s?.locations?.length) lists.location = s.locations;
+  load();
+}
+
+async function load() {
+  $("#msg").textContent = "Loading assets…";
+  const all = [];
+  for (;;) {
+    const { data, error } = await sb.from("it_assets").select("*").order("asset_tag").range(all.length, all.length + 999);
+    if (error) return $("#msg").textContent = "Could not load assets: " + error.message;
+    if (!data.length) break;
+    all.push(...data);
+  }
+  assets = all; $("#msg").textContent = ""; render();
+}
+
+let sel = {}, view = "over";
+const DIMS = { type: "By device type", department: "By department", location: "By location", status: "Status" };
+const soon = a => isLic(a) && a.status !== "Retired" && a.warranty_end && days(a.warranty_end) >= 0 && days(a.warranty_end) <= 60;
+const FLAGS = {
+  expired: ["Expired: renew now", "red", a => isLic(a) && a.status !== "Retired" && a.warranty_end && days(a.warranty_end) < 0],
+  soon: ["Expiring within 60 days", "amber", soon],
+  fix: ["In repair or poor condition", "amber", a => a.status === "In Repair" || (a.status !== "Retired" && a.condition === "Poor")],
+  spare: ["Spare devices in stock", "green", a => a.status === "In Stock" && !isLic(a)] };
+const site = a => ["Lae", "Kokopo", "Remote"].includes(a.location) ? a.location : a.location ? "HQ" : "Unspecified";
+const val = (a, k) => k === "site" ? site(a) : k === "month" ? (!isLic(a) || a.status === "Retired" ? "" : (a.warranty_end || "").slice(0, 7)) : a[k] || "Unspecified";
+const fits = (a, skip) => Object.entries(sel).every(([k, v]) => k === skip || (k === "flag" ? FLAGS[v][2](a) : val(a, k) === v));
+function filtered() {
+  const q = $("#q").value.toLowerCase();
+  return assets.filter(a => fits(a) && FIELDS.map(f => a[f[0]]).join(" ").toLowerCase().includes(q));
+}
+const pick = (k, v, inner, cls = "") => `<button class="${cls}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${sel[k] === v}">${inner}</button>`;
+function render() {
+  const rows = filtered();
+  const scope = assets.filter(a => (!sel.site || site(a) === sel.site) && (!sel.type || a.type === sel.type));
+  const cards = `<div class="cards"><button class="card" data-all><b>${scope.length}</b>${sel.site || sel.type ? esc([sel.type || "All assets", sel.site].filter(Boolean).join(" at ")) : "All assets"}</button>${Object.entries(FLAGS).map(([k, [label, color, test]]) => { const n = scope.filter(test).length; return pick("flag", k, `<b>${n}</b>${label}`, "card " + (n || k === "spare" ? (k === "spare" && !n ? "red" : color) : "green")); }).join("")}</div>`;
+  const users = new Set(rows.map(a => a.assigned_to).filter(Boolean)).size;
+  const chosen = Object.entries(sel).map(([k, v]) => k === "flag" ? FLAGS[v][0] : v);
+  const say = `<div class="say"><span>Showing <b>${rows.length}</b> of ${assets.length} assets, held by <b>${users}</b> named user${users === 1 ? "" : "s"}</span>${Object.entries(sel).map(([k, v]) => pick(k, v, `${esc(k === "flag" ? FLAGS[v][0] : v)} ✕`, "chip")).join("")}${chosen.length ? "<button data-all>Clear</button>" : ""}</div>`;
+  const panels = Object.entries(DIMS).filter(([k]) => k !== "status" && k !== "type").map(([k, title]) => {
+    const c = {}; assets.filter(a => fits(a, k)).forEach(a => c[val(a, k)] = (c[val(a, k)] || 0) + 1);
+    const max = Math.max(1, ...Object.values(c)), total = Object.values(c).reduce((x, y) => x + y, 0);
+    return `<div class="box"><h3>${title}</h3>${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([n, v]) => pick(k, n, `<span>${esc(n)}</span><span><i style="width:${v / max * 100}%"></i></span><span><b>${v}</b> (${Math.round(v / total * 100)}%)</span>`, "bar")).join("") || "Nothing matches."}</div>`; }).join("");
+  const COL = { "In Use": "#4a0f12", "In Stock": "#2e7d4f", "In Repair": "#d99a00", "Retired": "#a8a2a2" };
+  const st = assets.filter(a => fits(a, "status")), count = n => st.filter(a => a.status === n).length;
+  const donut = `<div class="box"><h3>Status</h3><div class="stack">${STATUS.map(n => count(n) ? `<span style="flex:${count(n)};background:${COL[n]}"></span>` : "").join("")}</div><div class="key">${STATUS.map(n => pick("status", n, `<span class="dot" style="background:${COL[n]}"></span>${n}<b>${count(n)}</b>`)).join("")}</div></div>`;
+  const due = rows.filter(a => FLAGS.expired[2](a) || soon(a)).sort((x, y) => x.warranty_end.localeCompare(y.warranty_end));
+  const health = `<div class="box queue"><h3>Renewals to act on (${due.length})</h3>${due.slice(0, 6).map(a => { const d = days(a.warranty_end); return `<button data-id="${a.id}"><span style="color:var(--${d < 0 ? "bad" : "warn"})">${d < 0 ? -d + " days ago" : "in " + d + " days"}</span><span>${esc([a.brand, a.model].join(" "))} <small>${esc(a.asset_tag)}</small></span><small>${esc(a.department)}</small></button>`; }).join("") || "Nothing due in the next 60 days."}${due.length > 6 ? `<small>${due.length - 6} more in the asset list.</small>` : ""}</div>`;
+  const byType = assets.filter(a => fits(a, "type")), bySite = assets.filter(a => fits(a, "site"));
+  const allTypes = [...new Set([...lists.type, ...assets.map(a => val(a, "type"))])];
+  const sites = [...new Set(["HQ", "Lae", "Kokopo", ...assets.map(site)])];
+  const ICON = { Laptop: "M5 6h14v10H5zM2 19h20", Desktop: "M3 4h18v12H3zM8 21h8M12 16v5", Monitor: "M3 5h18v11H3zM9 20h6", Printer: "M7 8V3h10v5M4 8h16v9H4zM7 14h10v7H7z", Network: "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4", Phone: "M7 2h10v20H7zM11 18h2", CCTV: "M3 6l14 4-2 6-14-4zM17 11l4 1M6 14v6H3", UPS: "M6 3h12v18H6zM13 7l-3 5h4l-3 5", "Software licence": "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3", Other: "M4 4h16v16H4z" };
+  const icon = t => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[t] || ICON.Other}"/></svg>`;
+  const bar = list => `<span class="mix">${STATUS.map(x => { const n = list.filter(a => a.status === x).length; return n ? `<i style="flex:${n};background:${COL[x]}" title="${x}: ${n}"></i>` : ""; }).join("")}</span>`;
+  const siteCards = sites.map(x => { const list = assets.filter(a => site(a) === x), act = list.filter(a => FLAGS.expired[2](a) || soon(a) || FLAGS.fix[2](a)).length;
+    return pick("site", x, `<span class="name">${esc(x)}</span><b>${list.length}</b><small>asset${list.length === 1 ? "" : "s"}</small>${bar(list)}<span class="legend">${STATUS.map(z => `<span><i style="background:${COL[z]}"></i>${z}<strong>${list.filter(a => a.status === z).length}</strong></span>`).join("")}</span><span class="flag ${act ? "bad" : "good"}">${act ? [["expired", list.filter(FLAGS.expired[2]).length], ["due soon", list.filter(soon).length], ["to repair or check", list.filter(FLAGS.fix[2]).length]].filter(z => z[1]).map(z => z[1] + " " + z[0]).join(", ") : "Nothing to action"}</span>`, "site"); }).join("");
+  const chips = allTypes.map(t => { const n = bySite.length && byType.filter(a => val(a, "type") === t).length || 0; return pick("type", t, `${icon(t)}<b>${n}</b><span>${esc(t)}</span>`, n ? "type" : "type zero"); }).join("");
+  let summary = "";
+  if (sel.site) {
+    const here = assets.filter(a => site(a) === sel.site), n = f => here.filter(f).length;
+    const meters = (title, items) => `<div><h4>${title}</h4>${items.filter(x => x[1]).map(([l, c]) => `<div class="meter"><span>${esc(l)}</span><span><i style="width:${c / here.length * 100}%"></i></span><b>${c}</b></div>`).join("") || "<small>None</small>"}</div>`;
+    summary = `<section class="box"><h3>${esc(sel.site)} summary</h3><div class="stats">${[...STATUS.map(x => [x, n(a => a.status === x), ""]), ["Expired", n(FLAGS.expired[2]), "bad"], ["Due in 60 days", n(soon), "warn"]].map(([l, c, k]) => `<div class="${c ? k : ""}"><b>${c}</b>${l}</div>`).join("")}</div><div class="duo">${meters("Device types", allTypes.map(t => [t, n(a => val(a, "type") === t)]))}${meters("Departments", [...new Set(here.map(a => val(a, "department")))].map(d => [d, n(a => val(a, "department") === d)]))}</div></section>`;
+  }
+  const found = sel.type || sel.site ? `<section class="box queue"><h3>${esc(sel.type || "All types")} at ${esc(sel.site || "all sites")} (${rows.length})</h3><button class="dl" data-export>Download this list</button><table class="found"><thead><tr><th>Asset tag</th><th>Device</th><th>Assigned to</th><th>Floor / site</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(a => { return `<tr><td class="tag">${esc(a.asset_tag)}</td><td>${esc([a.brand, a.model].join(" "))}<small>${esc(a.type)}</small></td><td>${a.assigned_to ? esc(a.assigned_to) : isLic(a) ? esc((a.seats || "?") + " seats") : `<span class="none">Not assigned</span>`}</td><td>${esc(a.location)}</td><td><span class="pill s${STATUS.indexOf(a.status)}">${esc(a.status)}</span></td><td><button data-id="${a.id}">Edit</button></td></tr>`; }).join("") || `<tr><td colspan="7">None here.</td></tr>`}</tbody></table></section>` : "";
+  const num = (t, x) => assets.filter(a => (!t || val(a, "type") === t) && (!x || site(a) === x)).length;
+  const flags = (t, x) => { const f = assets.filter(a => (!t || val(a, "type") === t) && (!x || site(a) === x) && (FLAGS.expired[2](a) || soon(a) || FLAGS.fix[2](a))).length; return f ? `<em title="${f} to action">${f} ⚠</em>` : ""; };
+  const cell = (t, x) => { const c = num(t, x), on = sel.type === (t || undefined) && sel.site === (x || undefined); return t && c ? `<span class="plain">${c}${flags(t, x)}</span>` : c ? `<button data-s="${esc(x)}" data-ty="${esc(t)}" aria-pressed="${on}">${c}${flags(t, x)}</button>` : `<span class="nil">0</span>`; };
+  const matrix = `<section class="box"><h3>How many, and where? Click a device name to see its items.</h3><p class="hint"><em>⚠</em> means items there are a licence expired or due soon, or a device in repair or poor condition.</p>${sel.type ? (() => { const list = assets.filter(a => val(a, "type") === sel.type), total = list.length; return `<div class="total" role="status"><div class="head">${icon(sel.type)}<b>${total}</b><span><strong>${esc(sel.type)}</strong>total</span></div>${sites.map(x => { const c = num(sel.type, x); return `<button data-s="${esc(x)}" data-ty="${esc(sel.type)}" aria-pressed="${sel.site === x}" ${c ? "" : "disabled"}><span>${esc(x)}</span><b>${c}</b><i><u style="width:${total ? c / total * 100 : 0}%"></u></i></button>`; }).join("")}<p>${STATUS.map(z => [z, list.filter(a => a.status === z).length]).filter(z => z[1]).map(z => `<span class="pill">${z[1]} ${z[0].toLowerCase()}</span>`).join(" ")}</p></div>`; })() : ""}<table class="matrix"><thead><tr><th>Device type</th>${sites.map(x => `<th>${esc(x)}</th>`).join("")}<th>Total</th></tr></thead><tbody>${allTypes.filter(t => num(t, "")).map(t => `<tr class="${sel.type === t ? "on" : ""}"><th><button class="tn" data-s="" data-ty="${esc(t)}" aria-pressed="${sel.type === t && !sel.site}">${icon(t)}${esc(t)}</button></th>${sites.map(x => `<td>${cell(t, x)}</td>`).join("")}<td>${cell(t, "")}</td></tr>`).join("")}<tr class="sum"><th>All types</th>${sites.map(x => `<td>${cell("", x)}</td>`).join("")}<td>${assets.length}</td></tr></tbody></table></section>`;
+  const why = a => [FLAGS.expired[2](a) && ["Licence expired", "bad"], soon(a) && [`Licence ends in ${days(a.warranty_end)} days`, "warn"], a.status === "In Repair" && ["In repair", "warn"], a.status !== "Retired" && a.condition === "Poor" && ["Poor condition", "bad"]].filter(Boolean);
+  const todo = assets.filter(a => why(a).length).sort((x, y) => why(x)[0][1].localeCompare(why(y)[0][1]));
+  const attention = sel.type || sel.site ? "" : `<section class="box queue"><h3>Needs attention (${todo.length})</h3>${todo.map(a => `<button data-id="${a.id}"><span class="tag">${esc(a.asset_tag)}</span><span>${esc([a.brand, a.model].join(" "))} <small>${esc(a.location)}</small></span><span>${why(a).map(([t, k]) => `<span class="pill due-${k}">${t}</span>`).join(" ")}</span></button>`).join("") || "Nothing needs attention."}</section>`;
+  const explorer = matrix + attention + found + summary;
+  const now = new Date();
+  const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() + i, 1), id = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; return [id, d.toLocaleString("en", { month: "short" }), assets.filter(a => fits(a, "month") && val(a, "month") === id).length]; });
+  const peak = Math.max(1, ...months.map(m => m[2]));
+  const chart = `<div class="box"><h3>Licence renewals, next 12 months</h3><div class="cols">${months.map(([id, m, n], i) => pick("month", id, `<b>${n || ""}</b><i style="height:${n / peak * 80}px;${i < 3 ? "background:#a86a00" : ""}"></i>${m}`)).join("")}</div></div>`;
+  const base = assets.filter(a => Object.keys(sel).every(k => k === "type" || k === "department") );
+  const types = [...new Set(base.map(a => val(a, "type")))], depts = [...new Set(base.map(a => val(a, "department")))];
+  const heat = `<div class="box"><h3>Department by type</h3><table class="heat"><tr><th>Department</th>${types.map(t => `<th>${esc(t)}</th>`).join("")}</tr>${depts.map(d => `<tr><th>${esc(d)}</th>${types.map(t => { const n = assets.filter(a => val(a, "department") === d && val(a, "type") === t).length; return `<td>${n ? `<button data-d="${esc(d)}" data-t="${esc(t)}" style="background:rgba(90,20,24,${Math.min(.06 + n * .08, .35)})">${n}</button>` : ""}</td>`; }).join("")}</tr>`).join("")}</table></div>`;
+  const list = `<div class="box" id="list"><h3>Asset list</h3><table><tr><th>User</th><th>Asset</th><th>Department and location</th><th>Status</th><th>Licence expiry</th><th></th></tr>${rows.map(a => `<tr><td><b>${esc(a.assigned_to || (isLic(a) ? (a.seats || "?") + " seats" : "Not assigned"))}</b></td><td>${esc(a.asset_tag)}<small>${esc([a.type, a.brand, a.model].filter(Boolean).join(" "))}</small></td><td>${esc(a.department)}<small>${esc(a.location)}</small></td><td><span class="pill" style="background:${{ "In Use": "#f3e3e4", "In Stock": "#e0f1e6", "In Repair": "#fff0c2" }[a.status] || "#eceaea"}">${esc(a.status)}</span></td><td class="${FLAGS.expired[2](a) || soon(a) ? "warn" : ""}">${isLic(a) ? esc(a.warranty_end || "Not set") : "—"}<small>${isLic(a) && a.warranty_end ? `<span class="pill" style="background:${days(a.warranty_end) < 0 ? "#fdecea" : soon(a) ? "#fff0c2" : "#e0f1e6"}">${days(a.warranty_end) < 0 ? "Expired" : days(a.warranty_end) + " days left"}</span>` : ""}</small></td><td><button data-id="${a.id}">Edit</button></td></tr>`).join("") || `<tr><td colspan="6">No assets match. Press Clear.</td></tr>`}</table></div>`;
+  const tabs = `<nav class="tabs">${[["over", "Overview"], ["list", `Assets (${rows.length})`], ["rep", "Reports"]].map(([id, t]) => `<button data-tab="${id}" aria-current="${view === id}">${t}</button>`).join("")}</nav>`;
+  const pane = (id, html) => `<div class="pane" ${view === id ? "" : "data-off"}>${html}</div>`;
+  $("#dash").innerHTML = tabs + cards + say + pane("over", explorer) + pane("list", list) + pane("rep", `<div class="duo">${health}${donut}</div><div class="grid4">${panels}</div>` + chart + heat);
+}
+
+async function open(a) {
+  editing = a;
+  $("#dlgTitle").textContent = a ? "Edit " + a.asset_tag : "Add asset";
+  $("#fields").innerHTML = FIELDS.map(([n, label, type]) => {
+    const v = a?.[n] ?? "";
+    const choices = n === "status" ? STATUS : lists[n];
+    const input = choices ? `<select name="${n}" ${["type", "department", "location", "condition"].includes(n) ? "required" : ""}>${options(v && !choices.includes(v) ? [v, ...choices] : choices, v, n === "status" ? "" : "Choose…")}</select>`
+      : n === "notes" ? `<textarea name="${n}">${esc(v)}</textarea>`
+      : `<input name="${n}" type="${type || "text"}" value="${esc(v)}" ${n === "asset_tag" ? "required" : ""}>`;
+    return `<label class="${n === "notes" ? "full" : ""}">${label}${input}</label>`;
+  }).join("");
+  $("#del").hidden = !(a && isAdmin);
+  $("#formMsg").textContent = $("#extra").innerHTML = "";
+  $("#dlg").showModal();
+  if (!a) return;
+  const [h, t] = await Promise.all([
+    sb.from("it_asset_history").select("*").eq("asset_id", a.id).order("changed_at", { ascending: false }).limit(10),
+    a.assigned_email ? sb.from("support_tickets").select("reference,subject,status").ilike("email", a.assigned_email.replace(/[%_\\]/g, "\\$&")).order("created_at", { ascending: false }).limit(5) : { data: [] }
+  ]);
+  if (editing !== a) return;
+  const list = (title, items) => `<h3>${title}</h3>${items.map(x => `<div>${esc(x)}</div>`).join("") || "<div>None yet.</div>"}`;
+  $("#extra").innerHTML =
+    list("This user's recent tickets", (t.data || []).map(x => `${x.reference}: ${x.subject} (${x.status})`)) +
+    list("History", (h.data || []).map(x => `${new Date(x.changed_at).toLocaleString()}: ${x.summary} by ${x.changed_by}`));
+}
+
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const row = Object.fromEntries(new FormData(e.target));
+  for (const k in row) row[k] = row[k].trim() || null;
+  if (row.assigned_to && row.status === "In Stock") row.status = "In Use";
+  if (row.asset_tag) row.asset_tag = row.asset_tag.toUpperCase();
+  if (row.serial_number) row.serial_number = row.serial_number.toUpperCase();
+  const others = assets.filter(a => a !== editing), same = k => row[k] && others.some(a => String(a[k] || "").toUpperCase() === row[k]);
+  const today = new Date().toLocaleDateString("en-CA");
+  const problem = !row.asset_tag ? "Enter an asset tag."
+    : same("asset_tag") ? "That asset tag already exists."
+    : same("serial_number") ? "That serial number is already on another asset."
+    : row.status === "In Use" && !row.assigned_to && !["Network", "Printer", "CCTV", "UPS", "Software licence"].includes(row.type) ? "Enter who is using this device."
+    : row.purchase_date > today ? "Purchase date cannot be in the future."
+    : row.purchase_date && row.warranty_end && row.warranty_end < row.purchase_date ? "Expiry cannot be before the purchase date." : "";
+  const lic = row.type === "Software licence" && !row.warranty_end ? "Enter the licence expiry date." : "";
+  $("#formMsg").textContent = problem || lic;
+  if (lic) return;
+  if (problem) return;
+  $("#save").disabled = true;
+  const { error } = editing
+    ? await sb.from("it_assets").update(row).eq("id", editing.id)
+    : await sb.from("it_assets").insert(row);
+  $("#save").disabled = false;
+  if (error) return $("#formMsg").textContent = error.code === "23505" ? "That asset tag already exists. Use a different tag." : error.message;
+  $("#dlg").close(); load();
+};
+$("#del").onclick = async () => {
+  
+  const { error } = await sb.from("it_assets").delete().eq("id", editing.id);
+  if (error) return $("#formMsg").textContent = error.message;
+  $("#dlg").close(); load();
+};
+$("#csv").onclick = () => {
+  const cell = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const keys = FIELDS.map(f => f[0]);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([[keys.join(","), ...filtered().map(r => keys.map(k => cell(k === "warranty_end" && !isLic(r) ? "" : r[k])).join(","))].join("\n")], { type: "text/csv" }));
+  a.download = "kml-assets.csv"; a.click();
+};
+$("#login").onsubmit = async e => {
+  e.preventDefault();
+  $("#loginMsg").textContent = "";
+  const { error } = await sb.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+  if (error) return $("#loginMsg").textContent = error.message;
+  start();
+};
+$("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+$("#add").onclick = () => open(null);
+$("#close").onclick = () => $("#dlg").close();
+$("#print").onclick = () => window.print();
+$("#q").oninput = () => { if ($("#q").value) view = "list"; render(); };
+$("#dash").onclick = e => {
+  const b = e.target.closest("[data-k],[data-t],[data-all],[data-id],[data-tab],[data-s],[data-export]");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.tab) { view = d.tab; return render(); }
+  if (d.k === "flag" || d.t) view = "list";
+  if (d.s !== undefined) { sel = {}; if (d.s) sel.site = d.s; if (d.ty) sel.type = d.ty; render(); return $(".queue + *, #dash .pane:not([data-off]) .queue")?.scrollIntoView({ block: "nearest" }); }
+  if (d.export !== undefined) return $("#csv").onclick();
+  if (d.id) return open(assets.find(a => String(a.id) === d.id));
+  if (d.all !== undefined) { sel = {}; $("#q").value = ""; }
+  else if (d.t) sel = { department: d.d, type: d.t };
+  else if (sel[d.k] === d.v) delete sel[d.k];
+  else sel[d.k] = d.v;
+  render();
+};
+// click a column title to sort, click a row to open it, press / to search
+$("#dash").addEventListener("click", e => {
+  const table = e.target.closest(".found, #list table");
+  if (!table || e.target.closest("button")) return;
+  const th = e.target.closest("th"), tr = e.target.closest("tr");
+  if (!th) return tr.querySelector("[data-id]")?.click();
+  const i = th.cellIndex, up = th.getAttribute("aria-sort") !== "ascending";
+  if (!th.textContent) return;
+  table.querySelectorAll("th").forEach(h => h.removeAttribute("aria-sort"));
+  th.setAttribute("aria-sort", up ? "ascending" : "descending");
+  const rows = [...table.rows].slice(1);
+  rows.sort((a, b) => (up ? 1 : -1) * a.cells[i].textContent.localeCompare(b.cells[i].textContent, "en", { numeric: true }));
+  table.tBodies[table.tBodies.length - 1].append(...rows);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !$("#app").hidden && !$("#dlg").open && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); $("#q").focus(); }
+});
+start();
+</script>
+</body>
+</html>
